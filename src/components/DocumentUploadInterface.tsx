@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { adminFetch } from '../adminApiAuth';
 
 interface DocumentUploadInterfaceProps {
   backendUrl: string;
@@ -116,7 +117,7 @@ const DocumentUploadInterface: React.FC<DocumentUploadInterfaceProps> = ({ backe
       formDataToSend.append('metadata', JSON.stringify(formData.metadata));
       formDataToSend.append('uploadedBy', 'admin@microplasticspulse.com');
 
-      const response = await fetch(`${backendUrl}/api/admin/rag-documents/upload`, {
+      const response = await adminFetch(`${backendUrl}/api/admin/rag-documents/upload`, {
         method: 'POST',
         body: formDataToSend, // FormData automatically sets Content-Type with boundary
       });

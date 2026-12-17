@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { adminFetch } from '../adminApiAuth';
 
 interface BatchImageInterfaceProps {
   backendUrl: string;
@@ -25,7 +26,7 @@ const BatchImageInterface: React.FC<BatchImageInterfaceProps> = ({ backendUrl })
     setResults([]);
 
     try {
-      const response = await fetch(`${backendUrl}/api/batch-generate-images`, {
+      const response = await adminFetch(`${backendUrl}/api/batch-generate-images`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -65,7 +66,7 @@ const BatchImageInterface: React.FC<BatchImageInterfaceProps> = ({ backendUrl })
     setFoundArticleIds([]);
 
     try {
-      const response = await fetch(`${backendUrl}/api/find-missing-images`, {
+      const response = await adminFetch(`${backendUrl}/api/find-missing-images`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -104,7 +105,7 @@ const BatchImageInterface: React.FC<BatchImageInterfaceProps> = ({ backendUrl })
     setResults([]);
 
     try {
-      const response = await fetch(`${backendUrl}/api/batch-generate-images`, {
+      const response = await adminFetch(`${backendUrl}/api/batch-generate-images`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { adminFetch } from '../adminApiAuth';
 
 interface BatchSummaryInterfaceProps {
   backendUrl: string;
@@ -26,7 +27,7 @@ const BatchSummaryInterface: React.FC<BatchSummaryInterfaceProps> = ({ backendUr
     setResults([]);
 
     try {
-      const response = await fetch(`${backendUrl}/api/batch-generate-summaries`, {
+      const response = await adminFetch(`${backendUrl}/api/batch-generate-summaries`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -67,7 +68,7 @@ const BatchSummaryInterface: React.FC<BatchSummaryInterfaceProps> = ({ backendUr
     setFoundArticleIds([]);
 
     try {
-      const response = await fetch(`${backendUrl}/api/find-missing-summaries`, {
+      const response = await adminFetch(`${backendUrl}/api/find-missing-summaries`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -106,7 +107,7 @@ const BatchSummaryInterface: React.FC<BatchSummaryInterfaceProps> = ({ backendUr
     setResults([]);
 
     try {
-      const response = await fetch(`${backendUrl}/api/batch-generate-summaries`, {
+      const response = await adminFetch(`${backendUrl}/api/batch-generate-summaries`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

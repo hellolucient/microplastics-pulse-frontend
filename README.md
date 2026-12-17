@@ -143,6 +143,9 @@ To set up and run the project locally, you'll generally need to:
 *   **Batch Processing Controls**: Advanced controls for updating existing articles
 *   **Timestamp Tracking**: Detailed timing information for all operations
 
+### **Admin API authentication**
+Admin API calls send the signed-in Supabase access token as `Authorization: Bearer`. The missing-images iframe also passes that token once on the document URL, because a normal page load cannot set a header. Public pages (latest news, story, research library, whitepaper email signup) do not send it. No new frontend env vars are required; login still uses `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+
 ### **🎯 User Experience Improvements**
 *   **Beautiful UI Design**: Modern, responsive interface with clear visual feedback
 *   **Loading States**: Professional loading indicators and disabled button handling

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { adminFetch } from '../adminApiAuth';
 
 interface EmbeddingProgress {
   type: string;
@@ -36,7 +37,7 @@ const DocumentEmbeddingsInterface: React.FC = () => {
   const fetchDocumentStatus = async () => {
     setIsLoading(true);
     try {
-      const response = await fetch('/api/admin/rag-documents/status');
+      const response = await adminFetch('/api/admin/rag-documents/status');
       if (response.ok) {
         const data = await response.json();
         setDocuments(data);
@@ -57,7 +58,7 @@ const DocumentEmbeddingsInterface: React.FC = () => {
     setProgress(null);
 
     try {
-      const response = await fetch('/api/admin/rag-documents/generate-embeddings', {
+      const response = await adminFetch('/api/admin/rag-documents/generate-embeddings', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
