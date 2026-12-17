@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { adminFetch } from '../adminApiAuth';
 
 interface EmbeddingProgress {
   type: string;
@@ -31,7 +32,7 @@ const UnifiedEmbeddingsInterface: React.FC<UnifiedEmbeddingsInterfaceProps> = ({
     setProgress(null);
 
     try {
-      const response = await fetch(`${backendUrl}/api/admin/chat/generate-embeddings`, {
+      const response = await adminFetch(`${backendUrl}/api/admin/chat/generate-embeddings`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
+import '../adminApiAuth';
 
 const BACKEND_URL = import.meta.env.DEV ? 'http://localhost:3001' : '';
 

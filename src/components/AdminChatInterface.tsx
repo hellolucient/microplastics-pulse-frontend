@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import TextareaAutosize from 'react-textarea-autosize';
+import { adminFetch } from '../adminApiAuth';
 
 interface ChatMessage {
   role: 'user' | 'assistant' | 'error';
@@ -61,7 +62,7 @@ const AdminChatInterface: React.FC<AdminChatInterfaceProps> = ({ backendUrl }) =
     setIsLoading(true);
 
     try {
-      const response = await fetch(`${backendUrl}/api/admin/chat`, {
+      const response = await adminFetch(`${backendUrl}/api/admin/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

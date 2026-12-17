@@ -118,7 +118,7 @@ interface CronStatusResponse {
 }
 
 const AdminPage: React.FC = () => {
-  const { user, signOut } = useAuth();
+  const { user, session, signOut } = useAuth();
   
   // --- State for UI Management ---
   const [expandedFeature, setExpandedFeature] = useState<string | null>(null);
@@ -1211,7 +1211,11 @@ const AdminPage: React.FC = () => {
               ) : (
                 <iframe
                   title="Generate missing images"
-                  src={`${BACKEND_URL}/admin/missing-images`}
+                  src={
+                    session?.access_token
+                      ? `${BACKEND_URL}/admin/missing-images?access_token=${encodeURIComponent(session.access_token)}`
+                      : `${BACKEND_URL}/admin/missing-images`
+                  }
                   className="w-full h-[720px] rounded-lg border border-gray-200"
                 />
               )}
